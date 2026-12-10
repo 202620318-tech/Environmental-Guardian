@@ -1,45 +1,308 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#238b57">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#238b57">
 <title>환경지킴이</title>
 <style>
-:root{--green:#238b57;--dark:#176642;--pale:#eaf7ef;--bg:#f4f8f5;--ink:#203329;--muted:#718078;--line:#e2ebe5;--shadow:0 8px 24px rgba(27,91,57,.08)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink)}button,input{font:inherit}button{cursor:pointer}.app{max-width:480px;min-height:100vh;margin:0 auto;background:var(--bg);padding-bottom:88px;position:relative}header{background:linear-gradient(135deg,var(--green),var(--dark));color:#fff;padding:23px 20px 26px;border-radius:0 0 25px 25px}.topline{display:flex;justify-content:space-between;align-items:center}.logo{font-size:21px;font-weight:900}.logo small{display:block;font-size:11px;font-weight:500;opacity:.85;margin-top:4px}.avatar{border:1px solid #ffffff70;background:#ffffff20;color:white;border-radius:50%;width:42px;height:42px;font-weight:800}.welcome{margin-top:22px;font-size:14px;opacity:.9}header h1{font-size:25px;line-height:1.35;margin:6px 0 0;letter-spacing:-1px}main{padding:18px 16px}.screen{display:none}.screen.active{display:block}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:14px;box-shadow:var(--shadow)}.section-title{font-size:17px;font-weight:850;margin:3px 0 12px}.muted{color:var(--muted);font-size:13px;line-height:1.55}.points-card{background:linear-gradient(120deg,#e7f7ec,#f5fbf6);border:1px solid #d7efdf;border-radius:18px;padding:17px;margin-bottom:14px}.points-label{font-size:13px;color:var(--dark);font-weight:700}.points-number{font-size:32px;font-weight:900;color:var(--dark);margin-top:5px}.points-number span{font-size:14px}.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.quick{border:1px solid var(--line);border-radius:16px;background:#fff;padding:16px 13px;text-align:left;min-height:112px;box-shadow:var(--shadow);color:var(--ink)}.quick .emoji{font-size:25px;display:block;margin-bottom:9px}.quick strong{display:block;font-size:14px}.quick small{color:var(--muted);font-size:11px;display:block;margin-top:4px}.primary{background:var(--green);color:white;border:0;border-radius:12px;padding:13px 16px;font-weight:800;width:100%}.secondary{background:var(--pale);color:var(--dark);border:1px solid #d5ecdd;border-radius:12px;padding:12px 14px;font-weight:750}.field{margin:12px 0}.field label{font-size:13px;font-weight:750;display:block;margin-bottom:7px}.field input{width:100%;padding:13px 12px;border:1px solid #dce7df;border-radius:11px;background:#fff;outline:none}.field input:focus{border-color:var(--green);box-shadow:0 0 0 3px #238b5718}.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid var(--line);padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:5}.nav button{background:none;border:0;color:#849189;font-size:10px;font-weight:700;padding:5px 2px}.nav button span{display:block;font-size:20px;margin-bottom:3px}.nav button.active{color:var(--green)}.upload{border:2px dashed #b9d9c4;background:#f7fcf8;border-radius:16px;padding:22px 14px;text-align:center}.upload input{display:none}.preview{width:100%;max-height:250px;object-fit:contain;border-radius:12px;margin-top:12px;display:none;background:#f2f5f3}.notice{background:#fff8e8;border:1px solid #f4e4b9;color:#775b1b;padding:12px;border-radius:12px;font-size:12px;line-height:1.55;margin-top:12px}.result{background:#f2faf4;border:1px solid #d7ecdd;border-radius:14px;padding:15px;margin-top:13px;display:none}.guide-row,.history-row,.snack-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.guide-row:last-child,.history-row:last-child,.snack-row:last-child{border-bottom:0}.category-icon{width:42px;height:42px;border-radius:13px;background:var(--pale);display:grid;place-items:center;font-size:21px;flex-shrink:0}.row-main{flex:1;min-width:0}.row-main strong{font-size:14px}.row-main p{margin:4px 0 0;font-size:12px;color:var(--muted);line-height:1.45}.snack-price{font-size:13px;font-weight:850;color:var(--dark);white-space:nowrap}.small-btn{border:0;border-radius:9px;background:var(--green);color:white;font-size:12px;font-weight:800;padding:9px 11px}.empty{text-align:center;color:var(--muted);padding:22px 8px;font-size:13px}.tagline{text-align:center;color:var(--dark);font-weight:850;font-size:15px;padding:10px 0 18px}#signup{position:fixed;inset:0;background:linear-gradient(145deg,#e8f6ec,#f7fbf8);z-index:20;display:none;align-items:center;justify-content:center;padding:22px}.signup-box{width:min(420px,100%);background:white;border-radius:22px;padding:24px;box-shadow:var(--shadow)}.signup-logo{font-size:25px;font-weight:950;color:var(--dark);margin-bottom:8px}.profile-line{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.profile-line span{color:var(--muted)}.toast{position:fixed;left:50%;bottom:95px;transform:translateX(-50%);background:#203329;color:white;padding:11px 16px;border-radius:30px;font-size:12px;z-index:30;display:none;white-space:nowrap}@media(min-width:520px){body{padding:18px 0}.app{border-radius:25px;overflow:hidden;box-shadow:0 10px 40px #183d2520}.nav{bottom:18px;border-radius:0 0 25px 25px}}
-</style></head>
-<body><div class="app">
-<header><div class="topline"><div class="logo">🌱 환경지킴이<small>작은 실천이 만드는 깨끗한 지구</small></div><button class="avatar" onclick="showScreen('mypage')" aria-label="마이페이지">마이</button></div><div class="welcome" id="welcome">반가워요!</div><h1>오늘도 지구를 위한<br>작은 실천을 시작해요.</h1></header>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f8f5;color:#203329;font-family:Arial,"Noto Sans KR",sans-serif}
+.app{max-width:480px;margin:auto;min-height:100vh;padding-bottom:85px}
+header{background:#238b57;color:white;padding:24px 20px;border-radius:0 0 25px 25px}
+header h2{margin:0;font-size:23px}
+header p{font-size:13px}
+main{padding:16px}
+.screen{display:none}
+.screen.active{display:block}
+.card{background:white;border-radius:17px;padding:17px;margin-bottom:14px;box-shadow:0 4px 15px #00000009}
+h3{margin:5px 0 14px}
+button{cursor:pointer;font:inherit}
+.primary{background:#238b57;color:white;border:0;padding:13px;border-radius:11px;font-weight:bold;width:100%}
+.secondary{background:#eaf7ef;color:#176642;border:0;padding:11px;border-radius:10px}
+input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:7px 0 13px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);background:white;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 4px;border-top:1px solid #eee;z-index:5}
+.nav button{border:0;background:white;color:#777;font-size:12px}
+.nav button.active{color:#238b57;font-weight:bold}
+.nav span{display:block;font-size:21px;margin-bottom:4px}
+.points{background:#e7f7ec;color:#176642;border-radius:16px;padding:17px;margin-bottom:15px}
+.points strong{font-size:29px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick{background:white;border:1px solid #e3ece5;border-radius:15px;padding:17px;text-align:left;min-height:105px;color:#203329}
+.quick span{display:block;font-size:25px;margin-bottom:8px}
+.quick b{font-size:14px}
+.quick small{display:block;color:#718078;margin-top:5px}
+.upload{display:block;text-align:center;padding:22px;border:2px dashed #b9d9c4;background:#f7fcf8;border-radius:14px;cursor:pointer}
+.upload input{display:none}
+.preview{width:100%;max-height:230px;object-fit:contain;display:none;margin-top:12px;border-radius:10px}
+.notice{font-size:12px;color:#775b1b;background:#fff8e8;padding:12px;border-radius:10px;margin-top:12px;line-height:1.5}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eee}
+.row:last-child{border:0}
+.emoji{font-size:25px;width:38px}
+.row-content{flex:1}
+.row-content b{font-size:14px}
+.row-content p{font-size:12px;color:#718078;margin:4px 0 0}
+.result{display:none;background:#eaf7ef;padding:15px;border-radius:12px;margin-top:12px}
+#signup{display:none;position:fixed;inset:0;background:#eaf7ef;z-index:20;align-items:center;justify-content:center;padding:20px}
+.signup-box{background:white;padding:24px;border-radius:20px;width:100%;max-width:400px}
+.toast{display:none;position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#203329;color:white;padding:12px 17px;border-radius:25px;z-index:30;font-size:13px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<h2>🌱 환경지킴이</h2>
+<p id="welcome">작은 실천이 만드는 깨끗한 지구</p>
+<h3>오늘도 지구를 위한<br>작은 실천을 시작해요!</h3>
+</header>
+
 <main>
-<section class="screen active" id="home"><div class="points-card"><div class="points-label">🌿 나의 환경 포인트</div><div class="points-number"><span id="homePoints">0</span> <span>P</span></div><div class="muted">올바른 분리배출 인증으로 포인트를 모아 보세요.</div></div><div class="section-title">무엇을 도와드릴까요?</div><div class="quick-grid"><button class="quick" onclick="showScreen('scan')"><span class="emoji">📷</span><strong>AI 쓰레기 판별</strong><small>사진으로 종류와 배출법 확인</small></button><button class="quick" onclick="showScreen('certify')"><span class="emoji">♻️</span><strong>분리배출 인증</strong><small>실천 사진 올리고 포인트 받기</small></button><button class="quick" onclick="showScreen('shop')"><span class="emoji">🍪</span><strong>간식 교환</strong><small>모은 포인트로 간식 교환</small></button><button class="quick" onclick="showScreen('guide')"><span class="emoji">📖</span><strong>분리배출 안내</strong><small>종류별 배출 방법 알아보기</small></button></div><div class="card" style="margin-top:15px"><div class="section-title">환경지킴이 이용 방법</div><p class="muted">① 쓰레기 사진을 찍어 종류를 확인해요.<br>② 안내된 방법에 따라 올바르게 분리배출해요.<br>③ 실천 사진을 인증하고 포인트를 받아요.<br>④ 모은 포인트로 학교 간식을 교환해요.</p></div><div class="tagline">작은 분리배출 습관이 깨끗한 지구를 만듭니다! 🌏</div></section>
-<section class="screen" id="scan"><div class="section-title">📷 AI 쓰레기 판별</div><div class="card"><p class="muted">쓰레기 사진을 찍거나 앨범에서 선택하면 종류를 분석하고 분리배출 방법을 알려줘요. 종류를 직접 선택할 필요가 없어요.</p><label class="upload" for="scanFile" style="display:block;cursor:pointer"><div style="font-size:34px">📸</div><strong>쓰레기 사진 선택하기</strong><div class="muted">JPG, PNG 이미지</div><input id="scanFile" type="file" accept="image/*" capture="environment"></label><img id="scanPreview" class="preview" alt="선택한 쓰레기 사진 미리보기"><button class="primary" id="analyzeBtn" style="margin-top:13px" onclick="analyzeTrash()">AI로 자동 판별하기</button><div id="scanResult" class="result"></div><div class="notice">실제 AI 판별은 학습된 쓰레기 이미지 모델 또는 AI 분석 서버 연결이 필요해요. 현재는 사진 선택과 미리보기까지 작동하며, 모델 연결 전에는 판별 결과를 임의로 표시하지 않아요.</div></div></section>
-<section class="screen" id="certify"><div class="section-title">♻️ 분리배출 인증</div><div class="card"><p class="muted">올바르게 분리배출한 모습을 사진으로 인증해 보세요. 인증 1회당 10포인트가 적립되는 시연용 규칙이에요.</p><label class="upload" for="certFile" style="display:block;cursor:pointer"><div style="font-size:34px">🌿</div><strong>인증 사진 선택하기</strong><div class="muted">올바르게 배출한 모습을 촬영해 주세요.</div><input id="certFile" type="file" accept="image/*" capture="environment"></label><img id="certPreview" class="preview" alt="인증 사진 미리보기"><button class="primary" style="margin-top:13px" onclick="submitCertification()">사진 인증하고 10P 받기</button><div class="notice">학교 프로젝트 시연용으로 사진을 선택하면 포인트가 적립돼요. 실제 인증 확인과 부정 인증 방지는 관리자 또는 서버 기능이 추가로 필요해요.</div></div></section>
-<section class="screen" id="shop"><div class="section-title">🍪 간식 교환</div><div class="points-card"><div class="points-label">사용 가능한 포인트</div><div class="points-number"><span id="shopPoints">0</span> <span>P</span></div></div><div class="card" id="snackList"></div><div class="card"><div class="section-title">교환 내역</div><div id="shopHistory"></div><button class="secondary" style="width:100%;margin-top:8px" onclick="showScreen('mypage')">마이페이지에서 전체 내역 보기</button></div></section>
-<section class="screen" id="guide"><div class="section-title">📖 분리배출 안내</div><div class="card"><div class="guide-row"><div class="category-icon">🗑️</div><div class="row-main"><strong>일반쓰레기</strong><p>휴지, 볼펜, 연필, 천, 고무장갑 등은 지역별 기준에 따라 종량제 봉투에 버려요.</p></div></div><div class="guide-row"><div class="category-icon">📦</div><div class="row-main"><strong>종이</strong><p>박스, 종이 포장지, 종이백은 테이프·비닐 등을 제거하고 물기에 젖지 않게 펼쳐 배출해요.</p></div></div><div class="guide-row"><div class="category-icon">🥛</div><div class="row-main"><strong>유리</strong><p>재활용 유리병은 내용물을 비우고 헹궈 배출해요. 유리컵·유리그릇·깨진 유리는 유리병과 다를 수 있으니 지자체 기준을 확인하고 안전하게 포장해요.</p></div></div><div class="guide-row"><div class="category-icon">🧴</div><div class="row-main"><strong>플라스틱</strong><p>생수병 등 용기는 내용물을 비우고 헹군 뒤 라벨을 제거해요. 빨대와 플라스틱 컵은 재질과 지역 기준을 확인해요.</p></div></div><div class="guide-row"><div class="category-icon">🥫</div><div class="row-main"><strong>캔</strong><p>음료수 캔, 참치 캔, 햄 캔은 내용물을 비우고 헹군 뒤 배출해요. 날카로운 부분에 주의해요.</p></div></div></div><p class="muted">분리배출 기준은 지역과 제품 재질에 따라 달라질 수 있어요. 거주 지역의 안내를 우선 확인해 주세요.</p></section>
-<section class="screen" id="mypage"><div class="section-title">👤 마이페이지</div><div class="card"><div class="profile-line"><span>이름</span><strong id="profileName">-</strong></div><div class="profile-line"><span>학번</span><strong id="profileStudent">-</strong></div><div class="profile-line"><span>보유 포인트</span><strong id="profilePoints">0P</strong></div><button class="secondary" style="width:100%;margin-top:14px" onclick="openProfileEditor()">프로필 수정</button></div><div class="card"><div class="section-title">간식 교환 내역</div><div id="allHistory"></div></div><div class="card"><div class="section-title">내 활동</div><div class="muted" id="activitySummary">아직 인증 내역이 없어요.</div></div></section>
-</main><nav class="nav"><button class="active" data-screen="home" onclick="showScreen('home')"><span>🏠</span>홈</button><button data-screen="scan" onclick="showScreen('scan')"><span>📷</span>AI 판별</button><button data-screen="certify" onclick="showScreen('certify')"><span>♻️</span>인증하기</button><button data-screen="mypage" onclick="showScreen('mypage')"><span>👤</span>마이페이지</button></nav></div>
-<div id="signup"><div class="signup-box"><div style="font-size:42px;margin-bottom:12px">🌱</div><div class="signup-logo">환경지킴이</div><h2 id="profileFormTitle" style="font-size:20px;margin:8px 0">프로필 만들기</h2><p class="muted">학번과 이름을 입력하고 환경지킴이를 시작해요.</p><div class="field"><label for="studentInput">학번</label><input id="studentInput" inputmode="numeric" placeholder="예: 20262001" maxlength="20"></div><div class="field"><label for="nameInput">이름</label><input id="nameInput" placeholder="이름을 입력해 주세요" maxlength="20"></div><button class="primary" onclick="saveProfile()">저장하고 시작하기</button><button class="secondary" id="cancelProfile" style="width:100%;margin-top:9px;display:none" onclick="closeProfileEditor()">취소</button></div></div><div class="toast" id="toast"></div>
+<section class="screen active" id="home">
+<div class="points">
+내 환경 포인트
+<div><strong id="homePoints">0</strong> P</div>
+</div>
+<h3>무엇을 도와드릴까요?</h3>
+<div class="grid">
+<button class="quick" onclick="showScreen('scan')"><span>📷</span><b>AI 쓰레기 판별</b><small>사진으로 종류 확인</small></button>
+<button class="quick" onclick="showScreen('certify')"><span>♻️</span><b>분리배출 인증</b><small>사진 인증하고 포인트 받기</small></button>
+<button class="quick" onclick="showScreen('shop')"><span>🍪</span><b>간식 교환</b><small>포인트로 간식 교환</small></button>
+<button class="quick" onclick="showScreen('guide')"><span>📖</span><b>분리배출 안내</b><small>종류별 배출 방법</small></button>
+</div>
+<div class="card" style="margin-top:15px">
+<h3>환경지킴이 이용 방법</h3>
+<p style="font-size:13px;line-height:1.8;color:#718078">
+① 쓰레기 사진을 찍어요.<br>
+② AI 판별 결과와 배출 방법을 확인해요.<br>
+③ 올바르게 분리배출한 사진을 인증해요.<br>
+④ 포인트를 모아 간식으로 교환해요.
+</p>
+</div>
+</section>
+
+<section class="screen" id="scan">
+<div class="card">
+<h3>📷 AI 쓰레기 판별</h3>
+<p style="font-size:13px;color:#718078">쓰레기 사진을 올리면 종류와 분리배출 방법을 확인할 수 있어요.</p>
+<label class="upload">
+📸<br><b>사진 선택하기</b>
+<input type="file" id="scanFile" accept="image/*" capture="environment">
+</label>
+<img id="scanPreview" class="preview" alt="쓰레기 사진 미리보기">
+<button class="primary" style="margin-top:12px" onclick="analyzeTrash()">AI 판별하기</button>
+<div id="scanResult" class="result"></div>
+<div class="notice">실제 AI 판별을 위해서는 이미지 분석 AI 모델 또는 서버 연결이 필요해요. 현재는 사진 선택과 미리보기가 가능해요.</div>
+</div>
+</section>
+
+<section class="screen" id="certify">
+<div class="card">
+<h3>♻️ 분리배출 인증</h3>
+<p style="font-size:13px;color:#718078">올바르게 분리배출한 모습을 사진으로 인증해 보세요.</p>
+<label class="upload">
+🌿<br><b>인증 사진 선택하기</b>
+<input type="file" id="certFile" accept="image/*" capture="environment">
+</label>
+<img id="certPreview" class="preview" alt="인증 사진 미리보기">
+<button class="primary" style="margin-top:12px" onclick="certify()">인증 완료하고 +10P 받기</button>
+<div class="notice">현재는 학교 프로젝트 시연용으로 사진을 선택하면 포인트가 적립돼요. 실제 인증에는 관리자 확인 기능이 필요해요.</div>
+</div>
+</section>
+
+<section class="screen" id="shop">
+<div class="points">
+사용 가능한 포인트
+<div><strong id="shopPoints">0</strong> P</div>
+</div>
+<div class="card">
+<h3>🍪 간식 교환</h3>
+<div id="snackList"></div>
+</div>
+<div class="card">
+<h3>최근 교환 내역</h3>
+<div id="shopHistory"></div>
+</div>
+</section>
+
+<section class="screen" id="guide">
+<div class="card">
+<h3>📖 분리배출 안내</h3>
+<div class="row"><div class="emoji">🗑️</div><div class="row-content"><b>일반쓰레기</b><p>휴지, 볼펜, 연필, 천, 고무장갑 등은 지역별 기준에 따라 종량제 봉투에 배출해요.</p></div></div>
+<div class="row"><div class="emoji">📦</div><div class="row-content"><b>종이</b><p>박스, 종이 포장지, 종이백은 테이프와 이물질을 제거하고 배출해요.</p></div></div>
+<div class="row"><div class="emoji">🥛</div><div class="row-content"><b>유리</b><p>재활용 유리병은 내용물을 비우고 헹궈요. 유리컵과 깨진 유리는 별도 배출 기준을 확인해요.</p></div></div>
+<div class="row"><div class="emoji">🧴</div><div class="row-content"><b>플라스틱</b><p>생수병은 내용물을 비우고 라벨을 제거해요. 빨대와 플라스틱 컵은 지역 기준을 확인해요.</p></div></div>
+<div class="row"><div class="emoji">🥫</div><div class="row-content"><b>캔</b><p>음료수 캔, 참치 캔, 햄 캔은 내용물을 비우고 헹궈 배출해요.</p></div></div>
+</div>
+</section>
+
+<section class="screen" id="mypage">
+<div class="card">
+<h3>👤 마이페이지</h3>
+<div class="row"><div class="row-content">이름</div><b id="profileName">-</b></div>
+<div class="row"><div class="row-content">학번</div><b id="profileStudent">-</b></div>
+<div class="row"><div class="row-content">보유 포인트</div><b id="profilePoints">0P</b></div>
+<button class="secondary" style="width:100%;margin-top:12px" onclick="editProfile()">프로필 수정</button>
+</div>
+<div class="card">
+<h3>🍪 간식 교환 내역</h3>
+<div id="allHistory"></div>
+</div>
+</section>
+</main>
+
+<nav class="nav">
+<button class="active" data-screen="home" onclick="showScreen('home')"><span>🏠</span>홈</button>
+<button data-screen="scan" onclick="showScreen('scan')"><span>📷</span>AI 판별</button>
+<button data-screen="certify" onclick="showScreen('certify')"><span>♻️</span>인증하기</button>
+<button data-screen="mypage" onclick="showScreen('mypage')"><span>👤</span>마이페이지</button>
+</nav>
+</div>
+
+<div id="signup">
+<div class="signup-box">
+<h2 style="color:#176642">🌱 환경지킴이</h2>
+<h3 id="formTitle">프로필 만들기</h3>
+<p style="font-size:13px;color:#718078">학번과 이름을 입력해 주세요.</p>
+<label>학번</label>
+<input id="studentInput" placeholder="학번 입력" maxlength="20">
+<label>이름</label>
+<input id="nameInput" placeholder="이름 입력" maxlength="20">
+<button class="primary" onclick="saveProfile()">저장하기</button>
+<button class="secondary" id="cancelEdit" style="display:none;width:100%;margin-top:8px" onclick="closeEditor()">취소</button>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+
 <script>
-'use strict';
-const STORAGE_KEY='environmentGuardian_v1';
-const snacks=[{id:'s1',name:'초코파이',emoji:'🍫',price:30},{id:'s2',name:'젤리',emoji:'🍬',price:20},{id:'s3',name:'과자',emoji:'🍪',price:40},{id:'s4',name:'주스',emoji:'🧃',price:50}];
-function blankData(){return{profile:null,points:0,history:[],certifications:0}}
-function loadData(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY));return d?{...blankData(),...d}:blankData()}catch(e){return blankData()}}
-let data=loadData(),editing=false;
-function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data));render()}
-function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display='none',2200)}
-function showScreen(id){document.querySelectorAll('.screen').forEach(el=>el.classList.toggle('active',el.id===id));document.querySelectorAll('.nav button').forEach(el=>el.classList.toggle('active',el.dataset.screen===id));render();window.scrollTo({top:0,behavior:'smooth'})}
-function openProfileEditor(){editing=true;document.getElementById('profileFormTitle').textContent='프로필 수정';document.getElementById('studentInput').value=data.profile?.student||'';document.getElementById('nameInput').value=data.profile?.name||'';document.getElementById('cancelProfile').style.display='block';document.getElementById('signup').style.display='flex'}
-function closeProfileEditor(){document.getElementById('signup').style.display='none';editing=false}
-function saveProfile(){const student=document.getElementById('studentInput').value.trim(),name=document.getElementById('nameInput').value.trim();if(!student||!name){toast('학번과 이름을 모두 입력해 주세요.');return}data.profile={student,name};save();closeProfileEditor();toast('프로필이 저장되었어요!')}
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){const p=data.profile;document.getElementById('welcome').textContent=p?`${p.name}님, 반가워요!`:'반가워요!';['homePoints','shopPoints'].forEach(id=>document.getElementById(id).textContent=data.points);document.getElementById('profileName').textContent=p?.name||'-';document.getElementById('profileStudent').textContent=p?.student||'-';document.getElementById('profilePoints').textContent=data.points+'P';document.getElementById('activitySummary').textContent=data.certifications?`지금까지 분리배출 사진 ${data.certifications}회 인증했어요.`:'아직 인증 내역이 없어요. 첫 번째 분리배출을 인증해 보세요!';renderSnacks();renderHistory()}
-function renderSnacks(){document.getElementById('snackList').innerHTML='<div class="section-title">교환할 수 있는 간식</div>'+snacks.map(s=>`<div class="snack-row"><div class="category-icon">${s.emoji}</div><div class="row-main"><strong>${s.name}</strong><p>간식 교환</p></div><div class="snack-price">${s.price}P</div><button class="small-btn" onclick="redeem('${s.id}')">교환</button></div>`).join('')}
-function renderHistory(){['shopHistory','allHistory'].forEach(id=>{const el=document.getElementById(id);if(!data.history.length){el.innerHTML='<div class="empty">아직 간식 교환 내역이 없어요.</div>';return}el.innerHTML=data.history.map(h=>`<div class="history-row"><div class="category-icon">🍪</div><div class="row-main"><strong>${safe(h.name)}</strong><p>${safe(h.date)}</p></div><strong style="color:var(--dark)">-${h.price}P</strong></div>`).join('')})}
-function redeem(id){const s=snacks.find(x=>x.id===id);if(!s)return;if(data.points<s.price){toast('포인트가 부족해요.');return}if(!confirm(`${s.name}을(를) ${s.price}P로 교환할까요?`))return;data.points-=s.price;data.history.unshift({name:s.name,price:s.price,date:new Date().toLocaleString('ko-KR')});save();toast(`${s.name} 교환이 완료되었어요!`)}
-function preview(inputId,imgId){const file=document.getElementById(inputId).files[0];if(!file)return;if(!file.type.startsWith('image/')){toast('이미지 파일을 선택해 주세요.');return}const img=document.getElementById(imgId);if(img.dataset.url)URL.revokeObjectURL(img.dataset.url);const url=URL.createObjectURL(file);img.src=url;img.dataset.url=url;img.style.display='block'}
-document.getElementById('scanFile').addEventListener('change',()=>preview('scanFile','scanPreview'));document.getElementById('certFile').addEventListener('change',()=>preview('certFile','certPreview'));
-async function analyzeTrash(){const file=document.getElementById('scanFile').files[0];if(!file){toast('먼저 쓰레기 사진을 선택해 주세요.');return}const out=document.getElementById('scanResult');out.style.display='block';out.innerHTML='<strong>사진이 준비되었어요.</strong><p class="muted">AI 판별 모델이 아직 연결되지 않았어요. 실제 자동 분류를 사용하려면 학습된 쓰레기 분류 모델 또는 AI 서버 주소를 연결해야 해요.</p>';}
-function submitCertification(){if(!document.getElementById('certFile').files[0]){toast('인증 사진을 먼저 선택해 주세요.');return}if(!confirm('분리배출 인증 사진을 제출하고 10P를 적립할까요?'))return;data.points+=10;data.certifications+=1;save();document.getElementById('certFile').value='';document.getElementById('certPreview').style.display='none';toast('인증 완료! 10P가 적립되었어요.')}
-function init(){render();if(!data.profile){document.getElementById('signup').style.display='flex'}}
-init();
-</script></body></html>
+"use strict";
+const KEY="environmentGuardianData";
+const defaultData={profile:null,points:0,history:[],certifications:0};
+let data=loadData();
+let editing=false;
+
+function loadData(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(KEY));
+  return saved?{...defaultData,...saved}: {...defaultData};
+ }catch(e){return {...defaultData};}
+}
+function saveData(){
+ localStorage.setItem(KEY,JSON.stringify(data));
+ updateUI();
+}
+function showToast(msg){
+ const el=document.getElementById("toast");
+ el.textContent=msg;el.style.display="block";
+ clearTimeout(showToast.timer);
+ showToast.timer=setTimeout(()=>el.style.display="none",2200);
+}
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(el=>el.classList.toggle("active",el.id===id));
+ document.querySelectorAll(".nav button").forEach(el=>el.classList.toggle("active",el.dataset.screen===id));
+ updateUI();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function updateUI(){
+ const p=data.profile;
+ document.getElementById("welcome").textContent=p?p.name+"님, 반가워요!":"작은 실천이 만드는 깨끗한 지구";
+ document.getElementById("homePoints").textContent=data.points;
+ document.getElementById("shopPoints").textContent=data.points;
+ document.getElementById("profileName").textContent=p?p.name:"-";
+ document.getElementById("profileStudent").textContent=p?p.student:"-";
+ document.getElementById("profilePoints").textContent=data.points+"P";
+ renderSnacks();
+ renderHistory();
+}
+function openEditor(isEdit){
+ editing=isEdit;
+ document.getElementById("formTitle").textContent=isEdit?"프로필 수정":"프로필 만들기";
+ document.getElementById("studentInput").value=isEdit&&data.profile?data.profile.student:"";
+ document.getElementById("nameInput").value=isEdit&&data.profile?data.profile.name:"";
+ document.getElementById("cancelEdit").style.display=isEdit?"block":"none";
+ document.getElementById("signup").style.display="flex";
+}
+function editProfile(){openEditor(true);}
+function closeEditor(){document.getElementById("signup").style.display="none";}
+function saveProfile(){
+ const student=document.getElementById("studentInput").value.trim();
+ const name=document.getElementById("nameInput").value.trim();
+ if(!student||!name){showToast("학번과 이름을 모두 입력해 주세요.");return;}
+ data.profile={student,name};
+ saveData();closeEditor();showToast("프로필이 저장되었어요!");
+}
+const snacks=[
+ {name:"초코파이",emoji:"🍫",price:30},
+ {name:"젤리",emoji:"🍬",price:20},
+ {name:"과자",emoji:"🍪",price:40},
+ {name:"주스",emoji:"🧃",price:50}
+];
+function renderSnacks(){
+ const el=document.getElementById("snackList");
+ el.innerHTML=snacks.map((s,i)=>`
+ <div class="row">
+ <div class="emoji">${s.emoji}</div>
+ <div class="row-content"><b>${s.name}</b><p>${s.price}P</p></div>
+ <button class="secondary" onclick="exchange(${i})">교환하기</button>
+ </div>`).join("");
+}
+function exchange(i){
+ const s=snacks[i];
+ if(data.points<s.price){showToast("포인트가 부족해요.");return;}
+ if(!confirm(s.name+"을(를) "+s.price+"P로 교환할까요?"))return;
+ data.points-=s.price;
+ data.history.unshift({name:s.name,price:s.price,date:new Date().toLocaleString("ko-KR")});
+ saveData();showToast("간식 교환이 완료되었어요!");
+}
+function renderHistory(){
+ ["shopHistory","allHistory"].forEach(id=>{
+  const el=document.getElementById(id);
+  if(!data.history.length){el.innerHTML='<p style="font-size:13px;color:#718078">아직 교환 내역이 없어요.</p>';return;}
+  el.innerHTML=data.history.map(h=>`
+   <div class="row">
+    <div class="emoji">🍪</div>
+    <div class="row-content"><b>${escapeHTML(h.name)}</b><p>${escapeHTML(h.date)}</p></div>
+    <b>-${h.price}P</b>
+   </div>`).join("");
+ });
+}
+function escapeHTML(v){
+ return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function showPreview(inputId,imgId){
+ const file=document.getElementById(inputId).files[0];
+ if(!file)return;
+ if(!file.type.startsWith("image/")){showToast("이미지 파일을 선택해 주세요.");return;}
+ const img=document.getElementById(imgId);
+ img.src=URL.createObjectURL(file);
+ img.style.display="block";
+}
+document.getElementById("scanFile").addEventListener("change",()=>showPreview("scanFile","scanPreview"));
+document.getElementById("certFile").addEventListener("change",()=>showPreview("certFile","certPreview"));
+
+function analyzeTrash(){
+ const file=document.getElementById("scanFile").files[0];
+ if(!file){showToast("먼저 사진을 선택해 주세요.");return;}
+ const result=document.getElementById("scanResult");
+ result.style.display="block";
+ result.innerHTML="<b>사진이 선택되었어요.</b><p style='font-size:13px'>실제 AI 자동 판별 기능을 사용하려면 이미지 분석 AI 모델/API 연결이 필요해요. 연결 전에는 판별 결과를 임의로 표시하지 않아요.</p>";
+}
+function certify(){
+ const file=document.getElementById("certFile").files[0];
+ if(!file){showToast("인증 사진을 먼저 선택해 주세요.");return;}
+ if(!confirm("분리배출 인증 사진을 제출하고 10P를 받을까요?"))return;
+ data.points+=10;
+ data.certifications++;
+ saveData();
+ document.getElementById("certFile").value="";
+ document.getElementById("certPreview").style.display="none";
+ showToast("인증 완료! 10P가 적립되었어요.");
+}
+function start(){
+ updateUI();
+ if(!data.profile)openEditor(false);
+}
+start();
+</script>
+</body>
+</html>
